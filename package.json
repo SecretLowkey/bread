@@ -5,7 +5,7 @@
  "scripts": {
   "dev": "vite",
   "build": "vite build",
-  "test": "node test/cpu.mjs && node test/board.mjs quick && node test/sign.mjs && node test/signboard.mjs fast && node test/signboard.mjs pull && node test/solana.mjs"
+  "test": "node test/ends.mjs && node test/cpu.mjs && node test/board.mjs quick && node test/sign.mjs && node test/signboard.mjs fast && node test/signboard.mjs pull && node test/solana.mjs"
  },
  "dependencies": {
   "@fontsource-variable/host-grotesk": "^6.0.1",

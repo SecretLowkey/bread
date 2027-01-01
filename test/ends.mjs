@@ -1,0 +1,6 @@
+// Every wire must end in something: a hole in a breadboard or a pin of a socket, and no two in the same power hole.
+import { WIRES } from '../src/net.js'; import { BOARDS, PLACE, PLUGS, pin, hole, rail } from '../src/layout.js';
+const used = {}, taken = new Set(), next = p => { const k = used[p] || 0; used[p] = k + 1; return k; }; let bad = 0; const whole = v => Math.abs(v - Math.round(v)) < 1e-6;
+const good = (name, q) => { const u = name.split('.')[0]; if (PLUGS[u]) { const [x, n, s, z] = PLUGS[u], i = (q.x - x) / s; return whole(i) && i > -.01 && i < n - .99 && q.z === z; } return BOARDS.some(([x, z]) => { const a = Math.abs(q.z - z), i = q.x - x; return whole(i) && Math.abs(i) < 32 && ((whole(a - 1.5) && a > 1 && a < 6) || ((Math.abs(a - 8.2) < .01 || Math.abs(a - 9.1) < .01) && Math.round(i) % 6)); }); };
+for (const w of WIRES) { const B = hole(w.b, next(w.b)), A = hole(w.a, next(w.a)) || rail(w.a.slice(2), B.x, pin(w.b).d, w.net === 'GND', taken); for (const [n, q] of [[w.a, A], [w.b, B]]) if (!good(n, q)) { bad++; console.log('loose', w.net, n, q); } }
+console.log(bad ? `FAIL ${bad} loose ends` : `ok   all ${WIRES.length * 2} wire ends sit in a hole or a socket`); process.exit(bad ? 1 : 0);
