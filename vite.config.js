@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite';
+const csp = { name: 'csp', apply: 'build', transformIndexHtml: h => h.replace('<meta charset="utf-8">', `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.devnet.solana.com https://solana-rpc.publicnode.com; object-src 'none'; base-uri 'none'; form-action 'none'">`) };
+export default defineConfig({ base: './', plugins: [csp], worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 }, server: { host: '127.0.0.1', port: +process.env.PORT || 4360 } });
